@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Férias | Sidnei Ferrari</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            padding: 20px; 
+            background-color: #f0f2f5; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .container { 
+            max-width: 380px; 
+            width: 100%;
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            margin-top: 40px;
+            margin-bottom: 80px; /* Espaço para não cobrir o rodapé */
+        }
+        h3 { text-align: center; color: #333; margin-top: 0; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #555; }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 8px 0; 
+            box-sizing: border-box; 
+            border: 1px solid #ccc; 
+            border-radius: 6px; 
+            font-size: 16px;
+        }
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            font-weight: bold; 
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        .resultado { 
+            margin-top: 25px; 
+            padding: 15px; 
+            border-top: 2px solid #eee; 
+            line-height: 1.8; 
+            background: #fafafa;
+            border-radius: 0 0 8px 8px;
+        }
+        .texto-vermelho { 
+            color: #d9534f; 
+            font-weight: bold; 
+        }
+        .valor-final { 
+            color: #28a745; 
+            font-size: 1.25em; 
+            font-weight: bold; 
+        }
+        
+        /* Rodapé em formato de barra cinza */
+        footer {
+            width: 100%;
+            background-color: #e2e2e2;
+            color: #555;
+            text-align: center;
+            padding: 15px 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            font-size: 0.95em;
+            border-top: 1px solid #ccc;
+        }
+        /* Nome em Azul */
+        .nome-autor {
+            color: #2b3885;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3>Simulador de Férias</h3>
+    
+    <label>Valor da Hora (R$):</label>
+    <input type="number" id="valorHora" step="0.01" value="12.83">
+
+    <label>Dias de Férias:</label>
+    <input type="number" id="diasFerias" value="20">
+
+    <button onclick="calcular()">Calcular Recebimento</button>
+
+    <div id="resultado" class="resultado"></div>
+</div>
+
+<footer>
+    Feito por <span class="nome-autor">Sidnei Ferrari</span>
+</footer>
+
+<script>
+    function calcular() {
+        const vHora = parseFloat(document.getElementById('valorHora').value);
+        const dias = parseInt(document.getElementById('diasFerias').value);
+        const divResultado = document.getElementById('resultado');
+
+        if (isNaN(vHora) || isNaN(dias)) {
+            divResultado.innerHTML = "Preencha os valores corretamente.";
+            return;
+        }
+
+        // Lógica: 220h mensais, inclusão de 1/3 e desconto de 9% INSS
+        const salarioMensal = vHora * 220;
+        const valorDiasBruto = (salarioMensal / 30) * dias;
+        const umTerco = valorDiasBruto / 3;
+        
+        const totalBrutoComTerco = valorDiasBruto + umTerco; 
+        const descontoINSS = totalBrutoComTerco * 0.09;
+        const valorLiquido = totalBrutoComTerco - descontoINSS;
+
+        divResultado.innerHTML = `
+            <div><strong>Valor Bruto:</strong> R$ ${totalBrutoComTerco.toFixed(2)}</div>
+            <div class="texto-vermelho"><strong>Desconto (INSS 9%):</strong> - R$ ${descontoINSS.toFixed(2)}</div>
+            <hr style="border: 0; border-top: 1px solid #ccc; margin: 10px 0;">
+            <div class="valor-final">Total a Receber: R$ ${valorLiquido.toFixed(2)}</div>
+        `;
+    }
+</script>
+
+</body>
+</html>
